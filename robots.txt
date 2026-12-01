@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://terrebceherman-alt.github.io/website-traffic-checker/sitemap.xml
