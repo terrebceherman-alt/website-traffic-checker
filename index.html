@@ -4,153 +4,391 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Advanced Website Traffic Checker</title>
-<meta name="description" content="Free website SEO, speed and domain checker.">
+<title>Free Website Traffic Checker & SEO Analyzer</title>
+<meta name="description" content="Free website traffic checker, SEO analysis, domain age, keywords and website performance checker.">
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f3f6fc;color:#17233b;font-family:Arial,sans-serif}
-header{background:#101d38;color:white;text-align:center;padding:40px 15px}
-header h1{font-size:30px}
+header{background:linear-gradient(120deg,#101d38,#244c91);color:white;text-align:center;padding:40px 15px}
+header h1{font-size:30px;margin:0 0 12px}
 header p{color:#d1ddf5}
-main{max-width:950px;margin:30px auto;padding:15px}
-.search{display:flex;gap:10px;background:white;padding:15px;border-radius:12px}
+main{max-width:1100px;margin:30px auto;padding:15px}
+.search{display:flex;gap:10px;background:white;padding:15px;border-radius:12px;box-shadow:0 3px 15px #0001}
 input{flex:1;min-width:0;padding:15px;border:1px solid #ccd5e3;border-radius:8px;font-size:16px}
-button{background:#2463eb;color:white;border:0;border-radius:8px;padding:15px 22px;cursor:pointer}
-button:disabled{opacity:.6}
-#status{text-align:center;margin:20px;color:#2463eb}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:20px}
-.card{background:white;padding:22px;border-radius:12px;box-shadow:0 3px 12px #0001;overflow-wrap:anywhere}
-.card h3{color:#344866;font-size:15px}
-.value{font-size:28px;font-weight:bold;color:#2463eb}
-.detail{font-size:14px;color:#53647c;line-height:1.8}
-.note{background:#fff7df;padding:15px;border-radius:8px;margin-top:20px;font-size:13px;line-height:1.7}
+button{background:#2463eb;color:white;border:0;border-radius:8px;padding:15px 22px;cursor:pointer;font-weight:bold}
+button:disabled{opacity:.6;cursor:wait}
+#status{text-align:center;margin:20px;color:#2463eb;font-weight:bold}
+h2{font-size:21px;margin:30px 0 15px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.card{background:white;padding:20px;border-radius:12px;box-shadow:0 3px 12px #0001;overflow-wrap:anywhere}
+.card h3{color:#53647c;font-size:14px;margin-top:0}
+.value{font-size:27px;font-weight:bold;color:#2463eb}
+.detail{font-size:14px;color:#53647c;line-height:1.9}
+.tag{display:inline-block;background:#eaf1ff;color:#2463eb;padding:5px 10px;border-radius:20px;margin:4px;font-size:12px}
+.note{background:#fff7df;padding:15px;border-radius:8px;margin-top:20px;font-size:13px;line-height:1.8;color:#725b1c}
+.good{color:#16834b}
+.error{color:#d33}
+.section{margin-top:28px}
 footer{text-align:center;padding:25px;color:#66748b}
-@media(max-width:600px){.search{flex-direction:column}.grid{grid-template-columns:1fr}header h1{font-size:23px}}
+@media(max-width:750px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){.search{flex-direction:column}.grid{grid-template-columns:1fr}header h1{font-size:24px}}
 </style>
 </head>
+
 <body>
+
 <header>
 <h1>Website Traffic Checker</h1>
-<p>Free Website Analysis, SEO & Performance Checker</p>
+<p>Free Website Traffic, SEO, Keywords & Domain Analysis</p>
 </header>
+
 <main>
+
 <div class="search">
 <input id="url" placeholder="Enter website URL (example.com)">
 <button id="check" onclick="analyze()">Analyze Website</button>
 </div>
+
 <div id="status">Enter a website address to start analysis.</div>
+
+<h2>Website Overview</h2>
+
 <div class="grid">
-<div class="card"><h3>Performance Score</h3><div class="value" id="performance">--</div></div>
-<div class="card"><h3>SEO Score</h3><div class="value" id="seo">--</div></div>
-<div class="card"><h3>Accessibility</h3><div class="value" id="accessibility">--</div></div>
-<div class="card"><h3>Best Practices</h3><div class="value" id="practice">--</div></div>
-<div class="card"><h3>Domain Age</h3><div class="value" id="age">--</div><p class="detail" id="registered">Registration information</p></div>
-<div class="card"><h3>Website Status</h3><div class="value" id="statusSite">--</div></div>
+<div class="card">
+<h3>Monthly Traffic</h3>
+<div class="value" id="monthly">N/A</div>
+<div class="detail">Public estimate unavailable</div>
 </div>
-<div class="card" style="margin-top:18px">
-<h3>SEO Information</h3>
+
+<div class="card">
+<h3>Daily Traffic</h3>
+<div class="value" id="daily">N/A</div>
+<div class="detail">Public estimate unavailable</div>
+</div>
+
+<div class="card">
+<h3>Total Visits</h3>
+<div class="value" id="visits">N/A</div>
+<div class="detail">Not publicly available</div>
+</div>
+
+<div class="card">
+<h3>Domain Authority (DA)</h3>
+<div class="value" id="da">N/A</div>
+<div class="detail">Moz data required</div>
+</div>
+
+<div class="card">
+<h3>Domain Rating (DR)</h3>
+<div class="value" id="dr">N/A</div>
+<div class="detail">Ahrefs data required</div>
+</div>
+
+<div class="card">
+<h3>Spam Score</h3>
+<div class="value" id="spam">N/A</div>
+<div class="detail">Moz data required</div>
+</div>
+
+<div class="card">
+<h3>Domain Age</h3>
+<div class="value" id="age">--</div>
+<div class="detail" id="registered">Registration information</div>
+</div>
+
+<div class="card">
+<h3>Website Status</h3>
+<div class="value" id="siteStatus">--</div>
+<div class="detail">PageSpeed test status</div>
+</div>
+
+<div class="card">
+<h3>SEO Score</h3>
+<div class="value" id="seo">--</div>
+<div class="detail">Google Lighthouse</div>
+</div>
+</div>
+
+<div class="section">
+<h2>Website Performance</h2>
+<div class="grid">
+<div class="card">
+<h3>Performance</h3>
+<div class="value" id="performance">--</div>
+</div>
+<div class="card">
+<h3>Accessibility</h3>
+<div class="value" id="accessibility">--</div>
+</div>
+<div class="card">
+<h3>Best Practices</h3>
+<div class="value" id="practice">--</div>
+</div>
+</div>
+</div>
+
+<div class="section">
+<h2>Keyword Analysis</h2>
+<div class="card">
+<h3>Keywords Found On Page</h3>
+<div id="keywords" class="detail">Enter a website to analyze its available SEO metadata.</div>
+<p class="detail">These are page metadata suggestions, not verified Google ranking or traffic keywords.</p>
+</div>
+</div>
+
+<div class="section">
+<h2>Country Traffic Analysis</h2>
+<div class="card">
+<div class="value" id="countries">N/A</div>
+<div class="detail">Country-wise visitor data requires website analytics or a reliable traffic data provider.</div>
+</div>
+</div>
+
+<div class="section">
+<h2>Backlinks & Referring Domains</h2>
+<div class="grid">
+<div class="card">
+<h3>Total Backlinks</h3>
+<div class="value" id="backlinks">N/A</div>
+</div>
+<div class="card">
+<h3>Referring Domains</h3>
+<div class="value" id="refdomains">N/A</div>
+</div>
+<div class="card">
+<h3>Competitor Analysis</h3>
+<div class="value" id="competitors">N/A</div>
+</div>
+</div>
+</div>
+
+<div class="section">
+<h2>SEO Information</h2>
+<div class="card">
 <div class="detail" id="seoInfo">Results will appear here.</div>
 </div>
-<div class="card" style="margin-top:18px">
-<h3>Performance Details</h3>
+</div>
+
+<div class="section">
+<h2>Performance Details</h2>
+<div class="card">
 <div class="detail" id="details">Run an analysis to see results.</div>
 </div>
-<div class="note">
-<strong>Important:</strong> This tool checks SEO and website performance. It does not provide actual monthly visitors or traffic estimates.
 </div>
+
+<div class="note">
+<strong>Important:</strong> This is a free public SEO analysis tool.
+Traffic, country data, DA, DR, spam score and backlinks are not invented.
+These metrics require their respective data providers or website owner access.
+PageSpeed and RDAP results depend on external service availability.
+The five-second target is not guaranteed.
+</div>
+
 </main>
-<footer>Free Website Analysis Tool</footer>
+
+<footer>Free Website Traffic Checker | SEO Analysis Tool</footer>
+
 <script>
-const $=id=>document.getElementById(id);
+const $ = id => document.getElementById(id);
 
-async function analyze(){
- let input=$("url").value.trim();
- if(!input){alert("Enter a website URL");return;}
+function resetResults(){
+[
+"monthly","daily","visits","da","dr","spam","backlinks",
+"refdomains","competitors","performance","seo",
+"accessibility","practice","age","siteStatus"
+].forEach(id => $(id).textContent="N/A");
 
- let target;
- try{
-  target=new URL(/^https?:\/\//i.test(input)?input:"https://"+input);
-  if(!["http:","https:"].includes(target.protocol))throw Error();
- }catch(e){alert("Enter a valid website URL");return;}
-
- $("check").disabled=true;
- $("status").textContent="Analyzing website. Please wait...";
-
- const domain=target.hostname.replace(/^www\./,"");
- const api="https://www.googleapis.com/pagespeedonline/v5/runPagespeed";
- const psiUrl=api+"?url="+encodeURIComponent(target.href)+
- "&category=PERFORMANCE&category=SEO&category=ACCESSIBILITY&category=BEST_PRACTICES";
-
- const results=await Promise.allSettled([
-  fetch(psiUrl).then(r=>{if(!r.ok)throw Error("PageSpeed API error "+r.status);return r.json()}),
-  fetch("https://rdap.org/domain/"+encodeURIComponent(domain)).then(r=>{if(!r.ok)throw Error("Domain data unavailable");return r.json()})
- ]);
-
- if(results[0].status==="fulfilled"){
-  showPageSpeed(results[0].value);
-  $("status").textContent="Analysis completed!";
-  $("statusSite").textContent="Analyzed";
- }else{
-  $("status").textContent="PageSpeed analysis failed. Please try again.";
-  $("details").textContent=results[0].reason.message;
- }
-
- if(results[1].status==="fulfilled"){
-  showDomain(results[1].value);
- }else{
-  $("age").textContent="N/A";
-  $("registered").textContent="Registration data unavailable.";
- }
-
- $("check").disabled=false;
-}
-
-function setScore(id,value){
- $(id).textContent=value==null?"N/A":Math.round(value*100)+"/100";
+$("registered").textContent="Waiting for domain data";
+$("seoInfo").textContent="Waiting for analysis...";
+$("details").textContent="Waiting for analysis...";
+$("keywords").textContent="Waiting for analysis...";
+$("countries").textContent="N/A";
 }
 
 function safe(value){
- return String(value).replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- })[c]);
+return String(value).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+})[c]);
+}
+
+async function fetchWithTimeout(url,ms=5000){
+const controller=new AbortController();
+const timer=setTimeout(()=>controller.abort(),ms);
+
+try{
+const response=await fetch(url,{signal:controller.signal});
+if(!response.ok)throw Error("API error: "+response.status);
+return await response.json();
+}finally{
+clearTimeout(timer);
+}
+}
+
+function setScore(id,value){
+$(id).textContent=value==null?"N/A":Math.round(value*100)+"/100";
+}
+
+function extractKeywords(title,description,keywords){
+const text=[title,description,keywords].filter(Boolean).join(" ");
+const words=text.toLowerCase().match(/[a-z0-9]{3,}/g)||[];
+const stop=new Set([
+"the","and","for","with","from","this","that","your",
+"you","are","was","has","have","www","com","website",
+"about","more","our","their","can","will","how","what"
+]);
+const counts={};
+
+words.forEach(word=>{
+if(!stop.has(word)){
+counts[word]=(counts[word]||0)+1;
+}
+});
+
+const sorted=Object.entries(counts)
+.sort((a,b)=>b[1]-a[1])
+.slice(0,15);
+
+$("keywords").innerHTML=sorted.length
+?sorted.map(([word])=>'<span class="tag">'+safe(word)+'</span>').join("")
+:"No keywords found.";
 }
 
 function showPageSpeed(data){
- const result=data.lighthouseResult;
- const categories=result.categories;
- const audits=result.audits;
+const result=data.lighthouseResult;
+if(!result)throw Error("Lighthouse results unavailable");
 
- setScore("performance",categories.performance?.score);
- setScore("seo",categories.seo?.score);
- setScore("accessibility",categories.accessibility?.score);
- setScore("practice",categories["best-practices"]?.score);
+const categories=result.categories||{};
+const audits=result.audits||{};
 
- $("seoInfo").innerHTML=
- "<b>Page Title:</b> "+safe(audits["document-title"]?.title||"Not available")+"<br>"+
- "<b>Meta Description:</b> "+safe(audits["meta-description"]?.description||"Not available")+"<br>"+
- "<b>Viewport:</b> "+safe(audits.viewport?.title||"Not available")+"<br>"+
- "<b>Canonical:</b> "+safe(audits.canonical?.details?.items?.[0]?.url||"Not detected");
+setScore("performance",categories.performance?.score);
+setScore("seo",categories.seo?.score);
+setScore("accessibility",categories.accessibility?.score);
+setScore("practice",categories["best-practices"]?.score);
 
- $("details").innerHTML=
- "<b>Speed Index:</b> "+safe(audits["speed-index"]?.displayValue||"N/A")+"<br>"+
- "<b>Largest Contentful Paint:</b> "+safe(audits["largest-contentful-paint"]?.displayValue||"N/A")+"<br>"+
- "<b>Cumulative Layout Shift:</b> "+safe(audits["cumulative-layout-shift"]?.displayValue||"N/A")+"<br>"+
- "<b>First Contentful Paint:</b> "+safe(audits["first-contentful-paint"]?.displayValue||"N/A");
+$("siteStatus").textContent="Analyzed";
+
+const title=audits["document-title"]?.details?.items?.[0]?.text||"Not available";
+const description=audits["meta-description"]?.details?.items?.[0]?.description||"Not available";
+const viewport=audits.viewport?.title||"Not available";
+const canonical=audits.canonical?.details?.items?.[0]?.url||"Not detected";
+
+$("seoInfo").innerHTML=
+"<b>Page Title:</b> "+safe(title)+"<br>"+
+"<b>Meta Description:</b> "+safe(description)+"<br>"+
+"<b>Viewport:</b> "+safe(viewport)+"<br>"+
+"<b>Canonical:</b> "+safe(canonical);
+
+extractKeywords(title,description,"");
+
+$("details").innerHTML=
+"<b>Speed Index:</b> "+safe(audits["speed-index"]?.displayValue||"N/A")+"<br>"+
+"<b>Largest Contentful Paint:</b> "+safe(audits["largest-contentful-paint"]?.displayValue||"N/A")+"<br>"+
+"<b>Cumulative Layout Shift:</b> "+safe(audits["cumulative-layout-shift"]?.displayValue||"N/A")+"<br>"+
+"<b>First Contentful Paint:</b> "+safe(audits["first-contentful-paint"]?.displayValue||"N/A");
 }
 
 function showDomain(data){
- const event=(data.events||[]).find(e=>e.eventAction==="registration");
- if(!event||!event.eventDate){
-  $("age").textContent="N/A";
-  $("registered").textContent="Registration date unavailable.";
-  return;
- }
- const date=new Date(event.eventDate);
- if(isNaN(date)){ $("age").textContent="N/A";return;}
- const years=(Date.now()-date.getTime())/(365.25*24*60*60*1000);
- $("age").textContent=Math.max(0,Math.floor(years))+" years";
- $("registered").textContent="Registered: "+date.toISOString().slice(0,10);
+const event=(data.events||[]).find(e=>e.eventAction==="registration");
+
+if(!event||!event.eventDate){
+$("age").textContent="N/A";
+$("registered").textContent="Registration date unavailable.";
+return;
 }
+
+const date=new Date(event.eventDate);
+if(isNaN(date.getTime()))return;
+
+const years=(Date.now()-date.getTime())/
+(365.25*24*60*60*1000);
+
+$("age").textContent=Math.max(0,Math.floor(years))+" years";
+$("registered").textContent="Registered: "+date.toISOString().slice(0,10);
+}
+
+async function analyze(){
+const input=$("url").value.trim();
+if(!input){
+alert("Please enter a website URL.");
+return;
+}
+
+let target;
+
+try{
+target=new URL(/^https?:\/\//i.test(input)?"": "https://"+input);
+if(!/^https?:$/.test(target.protocol))throw Error();
+}catch(e){
+alert("Please enter a valid domain, such as example.com");
+return;
+}
+
+const domain=target.hostname.replace(/^www\./,"");
+
+if(!domain||!domain.includes(".")){
+alert("Please enter a valid domain.");
+return;
+}
+
+$("check").disabled=true;
+resetResults();
+$("status").textContent="Analyzing "+domain+" ...";
+
+const api="https://www.googleapis.com/pagespeedonline/v5/runPagespeed";
+
+const psiUrl=api+
+"?url="+encodeURIComponent(target.href)+
+"&strategy=mobile"+
+"&category=PERFORMANCE"+
+"&category=SEO"+
+"&category=ACCESSIBILITY"+
+"&category=BEST_PRACTICES";
+
+const rdapUrl="https://rdap.org/domain/"+encodeURIComponent(domain);
+
+const tasks=await Promise.allSettled([
+fetchWithTimeout(psiUrl,5000),
+fetchWithTimeout(rdapUrl,5000)
+]);
+
+let completed=0;
+
+if(tasks[0].status==="fulfilled"){
+try{
+showPageSpeed(tasks[0].value);
+completed++;
+}catch(e){
+$("details").textContent="PageSpeed data could not be processed.";
+}
+}else{
+$("details").textContent=
+"PageSpeed unavailable: "+tasks[0].reason.message;
+}
+
+if(tasks[1].status==="fulfilled"){
+showDomain(tasks[1].value);
+completed++;
+}else{
+$("age").textContent="N/A";
+$("registered").textContent="Domain registration lookup unavailable.";
+}
+
+if(completed===2){
+$("status").textContent="Analysis completed successfully!";
+}else if(completed===1){
+$("status").textContent="Partial analysis completed. Some services unavailable.";
+}else{
+$("status").textContent="Analysis failed. Please try again.";
+}
+
+$("check").disabled=false;
+}
+
+$("url").addEventListener("keydown",e=>{
+if(e.key==="Enter")analyze();
+});
 </script>
+
 </body>
 </html>
